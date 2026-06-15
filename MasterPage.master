@@ -1,0 +1,274 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <meta charset="UTF-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, target-densityDpi=device-dpi" />
+    <title>Freshmat - Organic Food Store</title>
+    <link rel="icon" type="image/png" href="admin/images/favicon.png" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/slick.css" />
+    <link rel="stylesheet" href="css/venobox.min.css" />
+    <link rel="stylesheet" href="css/scroll_button.css" />
+    <link rel="stylesheet" href="css/custom_spacing.css" />
+    <link rel="stylesheet" href="css/jquery.exzoom.css" />
+    <link rel="stylesheet" href="css/nice-select.css" />
+    <link rel="stylesheet" href="css/percircle.css" />
+    <link rel="stylesheet" href="css/ranger_slider.css" />
+    <link rel="stylesheet" href="css/select2.min.css" />
+    <link rel="stylesheet" href="css/animate.css" />
+    <link rel="stylesheet" href="css/mobile_menu.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <asp:ContentPlaceHolder ID="head" runat="server" />
+</head>
+<body>
+    <style>
+        .sign_up {
+    background-color: #f9f9f9;
+}
+.sign_up .card {
+    background: #fff;
+}
+.sign_up .or {
+    text-align: center;
+    font-weight: bold;
+    margin: 10px 0;
+    color: #555;
+}
+.sign_up .btn-outline-secondary img,
+.sign_up .btn-outline-primary img,
+.sign_up .btn-outline-info img {
+    border-radius: 50%;
+}
+
+        .checkout-btn-custom {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, #ff6a00, #ee0979); /* Kirti Steel warm tone suggestion */
+    color: #fff;
+    padding: 14px 20px;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.checkout-btn-custom:hover {
+    background: linear-gradient(135deg, #ee0979, #ff6a00);
+    transform: translateY(-2px);
+}
+
+.checkout-btn-custom:active {
+    transform: scale(0.98);
+}
+
+        .checkout-btn {
+    display: inline-block;
+    background-color: #007bff; /* Primary blue */
+    color: #fff;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+}
+
+.checkout-btn:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+}
+
+.checkout-btn:active {
+    transform: scale(0.98);
+}
+
+        .header_search {
+            display: flex;
+            gap: 5px;
+        }
+        .search_btn {
+            background-color: transparent;
+            border: none;
+            font-size: 20px;
+        }
+        .search_btn::after {
+            content: '\f002';
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+        }
+    </style>
+
+    <!-- ✅ Begin single server-side form -->
+    <form id="form1" runat="server">
+        <!--========================= TOPBAR START ==========================-->
+        <section class="topbar">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-8 col-md-9 d-none d-md-block">
+                        <ul class="topbar_info d-flex flex-wrap">
+                            <li><a href="callto:+1(700)230-0035"><i class="fas fa-phone-alt"></i> +1 (700) 230-0035</a></li>
+                            <li><a href="mailto:company@gmail.com"><i class="fas fa-envelope-open-text"></i> company@gmail.com</a></li>
+                            <li><p><i class="fas fa-map-marker-alt"></i> New York, United States</p></li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-4 col-md-3">
+                        <ul class="topbar_icon d-flex flex-wrap">
+                            <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                            <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                            <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                            <li><a href="#"><i class="fab fa-behance"></i></a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--========================= TOPBAR END ==========================-->
+
+        <!--========================= HEADER START ==========================-->
+        <header>
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-lg-3">
+                        <div class="header_logo_area">
+                            <a href="index.html" class="header_logo">
+                                <img src="admin/images/logo.png" alt="Freshmat" class="img-fluid w-100" />
+                            </a>
+                            <div class="mobile_menu_icon d-block d-lg-none" data-bs-toggle="offcanvas" data-bs-target="#offcanvasWithBothOptions">
+                                <span class="mobile_menu_icon"><i class="far fa-stream menu_icon_bar"></i></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 d-none d-lg-block">
+    <asp:Panel ID="Panel1" runat="server" CssClass="header_search d-flex align-items-center">
+        <div class="input-group w-100">
+            <asp:TextBox ID="txtSearch" runat="server" CssClass="form-control" placeholder="Search your product..." />
+            <asp:Button ID="Button1" runat="server" CssClass="btn btn-success" Text="🔍" OnClick="Button1_Click" />
+        </div>
+    </asp:Panel>
+</div>
+
+
+
+                    <div class="col-lg-3 d-none d-lg-block">
+                        <div class="header_support">
+                            <span class="icon"><i class="fal fa-headset"></i></span>
+                            <h3>55 0562-256 <span>24/7 Support Center</span></h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!--========================= HEADER END ==========================-->
+
+        <!--========================= PAGE CONTENT ==========================-->
+        <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+        <!--========================= PAGE CONTENT END ==========================-->
+
+        <!--========================= FOOTER START ==========================-->
+        <footer class="mt_200 xs_mt_160">
+            <div class="footer_overlay">
+                <div class="container">
+<div class="footer_info" style="background: url('admin/images/footer_info_bg.jpg');">
+                        <div class="row wow fadeInUp">
+                            <!-- Footer Info Columns -->
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="footer_info_item">
+                                    <div class="icon"><img src="admin/images/footer_info_icon_1.png" alt="" class="img-fluid w-100" /></div>
+                                    <div class="text"><h3>Free Shipping</h3><p>Worldwide</p></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="footer_info_item">
+                                    <div class="icon"><img src="admin/images/footer_info_icon_2.png" alt="" class="img-fluid w-100" /></div>
+                                    <div class="text"><h3>Helpline</h3><p>+1256 25632 565</p></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="footer_info_item">
+                                    <div class="icon"><img src="admin/images/footer_info_icon_3.png" alt="" class="img-fluid w-100" /></div>
+                                    <div class="text"><h3>24/7 Support</h3><p>Free For Customers</p></div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="footer_info_item">
+                                    <div class="icon"><img src="admin/images/footer_info_icon_4.png" alt="" class="img-fluid w-100" /></div>
+                                    <div class="text"><h3>Returns</h3><p>30 Days Free Exchanges</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row justify-content-between">
+                        <div class="col-lg-3 col-md-8">
+                            <div class="footer_logo_area">
+                                <a class="footer_logo" href="index.html"><img src="admin/images/footer_logo.png" alt="Freshmat" class="img-fluid w-100" /></a>
+                                <p>Lorem ipsum dolor sit amet, cons ectetur adipiscing elit sed.</p>
+                                <span>Hello to : <a href="mailto:support@mail.com">support@mail.com</a></span>
+                                <ul>
+                                    <li><span>Follow :</span></li>
+                                    <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-google-plus-g"></i></a></li>
+                                    <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <!-- Footer Links -->
+                        <div class="col-lg-2 col-sm-6 col-md-4"><div class="footer_link"><h3>Category</h3><ul><li><a href="#">Milk & Dairy</a></li><li><a href="#">Coffee & Drinks</a></li><li><a href="#">Fresh & Fruits</a></li><li><a href="#">Fresh Dessert</a></li><li><a href="#">Cleaning Essential</a></li></ul></div></div>
+                        <div class="col-lg-2 col-sm-6 col-md-4"><div class="footer_link"><h3>Quick Links</h3><ul><li><a href="#">Aarong Dairy</a></li><li><a href="#">Alshifa Natural</a></li><li><a href="#">Agro Acres</a></li><li><a href="#">Service</a></li><li><a href="#">News</a></li></ul></div></div>
+                        <div class="col-lg-2 col-sm-6 col-md-4"><div class="footer_link"><h3>Our Services</h3><ul><li><a href="#">Agriculture</a></li><li><a href="#">Organic Products</a></li><li><a href="#">Milk Sweet</a></li><li><a href="#">Delivery Service</a></li><li><a href="#">Fresh Vegetables</a></li></ul></div></div>
+                        <div class="col-lg-2 col-sm-6 col-md-4"><div class="footer_link"><h3>Contact Us</h3><ul><li><a href="#">About Us</a></li><li><a href="#">Sign In</a></li><li><a href="#">Sign Up</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Team</a></li></ul></div></div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="footer_copyright mt_75">
+                                <p>&copy; Freshmat 2023. All rights reserved.</p>
+                                <ul>
+                                    <li>Payment by :</li>
+                                    <li><img src="admin/images/footer_payment_icon_1.jpg" alt="payment" class="img-fluid w-100" /></li>
+                                    <li><img src="admin/images/footer_payment_icon_2.jpg" alt="payment" class="img-fluid w-100" /></li>
+                                    <li><img src="admin/images/footer_payment_icon_3.jpg" alt="payment" class="img-fluid w-100" /></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!--========================= FOOTER END ==========================-->
+    </form>
+
+    <!-- JS Scripts -->
+    <script src="js/jquery-3.7.0.min.js"></script>
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/Font-Awesome.js"></script>
+    <script src="js/slick.min.js"></script>
+    <script src="js/isotope.pkgd.min.js"></script>
+    <script src="js/venobox.min.js"></script>
+    <script src="js/jquery.marquee.min.js"></script>
+    <script src="js/simplyCountdown.js"></script>
+    <script src="js/scroll_button.js"></script>
+    <script src="js/jquery.waypoints.min.js"></script>
+    <script src="js/jquery.countup.min.js"></script>
+    <script src="js/jquery.exzoom.js"></script>
+    <script src="js/jquery.nice-select.min.js"></script>
+    <script src="js/percircle.js"></script>
+    <script src="js/ranger_jquery-ui.min.js"></script>
+    <script src="js/ranger_slider.js"></script>
+    <script src="js/select2.min.js"></script>
+    <script src="js/sticky_sidebar.js"></script>
+    <script src="js/wow.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
